@@ -12,7 +12,7 @@ name = "napari-micromanager"
 description = "Micro-Manager GUI interface in napari."
 keywords = ["microscope", "micro-manager", "pymmcore-plus"]
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "BSD 3-Clause License" }
 authors = [
     { name = "Federico Gasparoli", email = "federico.gasparoli@gmail.com" },
@@ -28,7 +28,6 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -91,7 +90,7 @@ napari-micromanager = { workspace = true }
 # https://docs.astral.sh/ruff/rules/
 [tool.ruff]
 line-length = 88
-target-version = "py310"
+target-version = "py311"
 src = ["src", "tests"]
 fix = true
 unsafe-fixes = true
