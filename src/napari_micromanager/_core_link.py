@@ -77,6 +77,7 @@ class CoreViewerLink(QObject):
         for signal, slot in self._connections:
             with contextlib.suppress(Exception):
                 signal.disconnect(slot)
+        self._connections.clear()
         # Clean up temporary files we opened.
         self._mda_handler._cleanup()
 
@@ -92,8 +93,9 @@ class CoreViewerLink(QObject):
 
     def _stop_mda_poll(self, *_: object) -> None:
         if self._mda_poll_timer_id is not None:
-            self.killTimer(self._mda_poll_timer_id)
-            self._mda_poll_timer_id = None
+            timer_id, self._mda_poll_timer_id = self._mda_poll_timer_id, None
+            with contextlib.suppress(RuntimeError):
+                self.killTimer(timer_id)
 
     def _poll_mda_updates(self) -> None:
         handler = self._mda_handler
@@ -119,8 +121,9 @@ class CoreViewerLink(QObject):
 
     def _stop_live(self) -> None:
         if self._live_timer_id is not None:
-            self.killTimer(self._live_timer_id)
-            self._live_timer_id = None
+            timer_id, self._live_timer_id = self._live_timer_id, None
+            with contextlib.suppress(RuntimeError):
+                self.killTimer(timer_id)
 
     def _restart_live(self, camera: str, exposure: float) -> None:
         if self._live_timer_id:
