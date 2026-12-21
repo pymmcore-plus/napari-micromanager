@@ -58,8 +58,6 @@ test = [
     "pytest>=8.3.5",
     "pytest-cov>=6.1.1",
     "pytest-qt>=4.5.0",
-    "numcodecs >0.14.0,<0.16; python_version >= '3.13'",
-    "numcodecs >0.12.0,<0.16",
 ]
 dev = [
     { include-group = "test" },
@@ -144,6 +142,7 @@ filterwarnings = [
     "ignore:PixelSizeWidget is deprecated.*:DeprecationWarning",
     "ignore:`json_encoders` is deprecated.*:DeprecationWarning",
     "ignore:Failed to disconnect:RuntimeWarning:",
+    "ignore:'asyncio.* is deprecated:DeprecationWarning",                    # napari-console on windows, py314
 ]
 
 # https://mypy.readthedocs.io/en/stable/config_file.html
