@@ -97,7 +97,7 @@ class _NapariMDAHandler:
     @ensure_main_thread  # type: ignore [untyped-decorator]
     def _on_mda_started(self, sequence: MDASequence) -> None:
         """Create temp folder and block gui when mda starts."""
-        from pymmcore_plus.mda._runner import GeneratorMDASequence
+        from pymmcore_plus import GeneratorMDASequence
 
         # Generator sequences have unknown shape — we can't pre-create layers.
         # Just mark the MDA as running so _image_snapped skips preview updates.
