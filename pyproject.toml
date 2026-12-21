@@ -32,7 +32,6 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
-    "Programming Language :: Python :: 3.15",
     "Topic :: System :: Hardware",
     "Topic :: System :: Hardware :: Hardware Drivers",
     "Topic :: Utilities",
@@ -59,8 +58,6 @@ test = [
     "pytest>=8.3.5",
     "pytest-cov>=6.1.1",
     "pytest-qt>=4.5.0",
-    "numcodecs >0.14.0,<0.16; python_version >= '3.13'",
-    "numcodecs >0.12.0,<0.16",
 ]
 dev = [
     { include-group = "test" },
